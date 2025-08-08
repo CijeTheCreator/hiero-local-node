@@ -570,6 +570,23 @@ services:
       network-node-bridge:
         ipv4_address: 172.27.0.50
 
+  # local-studio:
+  #   build: ./local-studio
+  #   container_name: local-studio
+  #   ports:
+  #     - "3001:3001"
+  #   restart: unless-stopped
+  #   depends_on:
+  #     rest:
+  #       condition: service_started
+  #     network-node:
+  #       condition: service_healthy
+  #   networks:
+  #     - mirror-node
+  #     - network-node-bridge
+  #   extra_hosts:
+  #     - "host.docker.internal:host-gateway"
+
 networks:
   network-node-bridge:
     name: hedera-network-node
